@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For u, sweetheart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#281044;--ink:#10091d;--white:#f8efff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#10091d;color:var(--white);font-family:Montserrat,Arial,sans-serif}body{overflow-x:hidden}
+#stars,#portalFx{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars{background:radial-gradient(ellipse at 50% 48%,#472078 0%,#281044 43%,#10091d 100%);overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:.65;box-shadow:0 0 7px #fff;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.55)}}
+.screen{position:relative;z-index:1;min-height:100svh;display:none;align-items:center;justify-content:center;padding:35px 18px}.screen.active{display:flex}
+#welcome{text-align:center;overflow:hidden}
+.welcome-orbit{position:absolute;width:min(540px,90vw);aspect-ratio:1;border:1px solid #bba4d255;border-radius:50%;animation:orbit 32s linear infinite;box-shadow:0 0 70px #8a3bd322,inset 0 0 70px #8a3bd322}
+.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#6dffb1;box-shadow:0 0 18px 7px #00ff9d88;top:12%;left:7%}
+.welcome-orbit:after{background:#9e67ff;box-shadow:0 0 18px 7px #9e67ff88;top:18%;left:auto;right:4%}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.welcome-content{position:relative;z-index:2;max-width:720px}
+.kicker{letter-spacing:.42em;font-size:12px;font-weight:500;color:#c9b6df;text-transform:uppercase}
+h1,h2,.letter-title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+#welcome h1{font-size:clamp(42px,7vw,68px);font-style:italic;margin:20px 0 6px;text-shadow:0 4px 30px #d7b7ff55}
+.subtitle{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(19px,3vw,25px);color:#e7d6f5;margin:0 0 28px}
+.hero-btn{border:1px solid transparent;border-radius:40px;padding:16px 34px;color:white;font:600 15px Montserrat;letter-spacing:.03em;background:linear-gradient(#170d25,#170d25) padding-box,linear-gradient(100deg,#ff3a9b,#8d5cff,#00e9a1) border-box;box-shadow:0 0 30px #a33cff55;cursor:pointer;transition:.3s}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 0 42px #a33cff99}
+#portalFx{z-index:8;opacity:0;visibility:hidden;background:radial-gradient(circle at center,#fff 0%,#d8c6ff 2%,#8d49db 8%,#281044 23%,#08040e 60%);transform:scale(.05);border-radius:50%;transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity .6s}
+#portalFx.go{visibility:visible;opacity:1;transform:scale(3.2)}
+#universe{flex-direction:column;text-align:center;gap:12px;overflow:hidden}
+#universe:before{content:"";position:absolute;width:min(590px,100vw);aspect-ratio:1;border:1px solid #d7c5ed33;border-radius:50%;animation:orbit 48s linear infinite;box-shadow:0 0 65px #9d55ff22,inset 0 0 60px #9d55ff19}
+#universe:after{content:"";position:absolute;width:min(780px,130vw);aspect-ratio:1;border:1px solid #d7c5ed18;border-radius:50%;animation:orbit 75s linear infinite reverse}
+.universe-head{position:relative;z-index:2;margin-bottom:4px}
+.universe-head h2{font-size:clamp(38px,6vw,54px);margin:4px 0 16px}
+.gem-stage{position:relative;z-index:2;width:min(430px,92vw);height:390px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center}
+.gem{--gem:#fff;position:relative;width:68px;height:78px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 0 14px var(--gem));animation:float 4s ease-in-out infinite;transition:.25s}
+.gem:nth-child(2){animation-delay:-1.2s}.gem:nth-child(3){animation-delay:-2s}.gem:nth-child(4){animation-delay:-.6s}.gem:nth-child(5){animation-delay:-1.8s}.gem:nth-child(6){animation-delay:-2.5s}
+.gem:hover{transform:scale(1.22);filter:drop-shadow(0 0 24px var(--gem))}
+.gem:before{content:"";position:absolute;inset:8px 9px 7px;background:linear-gradient(135deg,#ffffffbb 0%,var(--gem) 20%,#1c1230 53%,var(--gem) 80%,#ffffff88 100%);clip-path:polygon(50% 0,86% 14%,100% 53%,76% 100%,25% 94%,0 52%,17% 14%);border:1px solid #ffffffaa}
+.gem:after{content:"";position:absolute;inset:17px 19px;background:linear-gradient(135deg,#ffffff88,transparent 48%,#0008);clip-path:polygon(50% 0,100% 35%,68% 100%,0 65%)}
+.gem small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.12em;color:#e5d8f2;white-space:nowrap;text-transform:uppercase}
+.gem.purple{--gem:#a878ff;grid-column:2;grid-row:1}.gem.yellow{--gem:#ffbd45;grid-column:1;grid-row:2}.gem.blue{--gem:#5db9ff;grid-column:3;grid-row:2}.gem.green{--gem:#45dc91;grid-column:1;grid-row:3}.gem.red{--gem:#ff526b;grid-column:3;grid-row:3}.gem.orange{--gem:#ff9147;grid-column:2;grid-row:3;transform:translateY(42px)}
+.gem.collected:before{filter:saturate(.45);opacity:.72}.gem.collected small:after{content:" ✓";color:#8dffbf}
+.progress{position:relative;z-index:2;color:#c8b6dc;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.final-orb{display:none;position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;border:1px solid #f4d6ff;background:radial-gradient(circle,#fff7 0%,#c28aff88 18%,#59269c 48%,#170b28 75%);box-shadow:0 0 24px #c47cff,0 0 75px #9b4cff;cursor:pointer;color:white;font:600 9px Montserrat;letter-spacing:.08em;text-transform:uppercase;animation:pulse 2s infinite}
+.final-orb.show{display:block}
+@keyframes pulse{50%{box-shadow:0 0 40px #e5aaff,0 0 100px #9b4cff;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.modal{position:fixed;inset:0;z-index:10;background:#08040edb;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}
+.letter{width:min(760px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#251139,#10091d);border:1px solid #b98de755;border-radius:20px;box-shadow:0 0 70px #8e48c955;padding:25px;position:relative;text-align:center}
+.close{position:absolute;right:15px;top:12px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
+.letter-photo{width:min(330px,100%);height:220px;object-fit:cover;border-radius:12px;margin:8px auto 18px;display:block;background:linear-gradient(135deg,#59327b,#1b1028)}
+.letter-title{font-size:38px;margin:0 0 10px}.letter-message{white-space:pre-wrap;line-height:1.8;color:#e4d7f0;font-size:14px;max-width:570px;margin:auto}
+footer{position:relative;z-index:2;color:#9c86b2;font-size:10px;letter-spacing:.18em;margin-top:10px}
+@media(max-width:520px){.gem-stage{height:350px}.gem{transform:scale(.86)}.gem.orange{transform:translateY(30px) scale(.86)}.letter{padding:22px 17px}.letter-title{font-size:32px}}
+
+/* --- Diseño personalizado: seis luces, gemas facetadas y cartas por color --- */
+.welcome-orbit{width:min(570px,92vw);border-color:#c9b2ef55;box-shadow:0 0 85px #8a3bd322,inset 0 0 75px #8a3bd322}
+.orbit-light{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);animation:lightPulse 2.8s ease-in-out infinite alternate}
+.orbit-light.power{left:50%;top:0%;background:#a878ff;box-shadow:0 0 10px 4px #a878ff,0 0 28px 9px #a878ff88}
+.orbit-light.mind{left:93%;top:25%;background:#ffcf52;box-shadow:0 0 10px 4px #ffcf52,0 0 28px 9px #ffcf5288;animation-delay:.35s}
+.orbit-light.space{left:93%;top:75%;background:#55baff;box-shadow:0 0 10px 4px #55baff,0 0 28px 9px #55baff88;animation-delay:.7s}
+.orbit-light.time{left:50%;top:100%;background:#45dc91;box-shadow:0 0 10px 4px #45dc91,0 0 28px 9px #45dc9188;animation-delay:1.05s}
+.orbit-light.reality{left:7%;top:75%;background:#ff526b;box-shadow:0 0 10px 4px #ff526b,0 0 28px 9px #ff526b88;animation-delay:1.4s}
+.orbit-light.soul{left:7%;top:25%;background:#ff9147;box-shadow:0 0 10px 4px #ff9147,0 0 28px 9px #ff914788;animation-delay:1.75s}
+@keyframes lightPulse{from{opacity:.65;filter:brightness(.9);scale:.82}to{opacity:1;filter:brightness(1.5);scale:1.2}}
+.gem{filter:drop-shadow(0 0 9px var(--gem)) drop-shadow(0 9px 13px #0009)}
+.gem:before{inset:5px 7px 6px;background:
+ linear-gradient(145deg,#ffffffed 0%,#ffffff55 8%,var(--gem) 19%,#fff5 27%,var(--gem) 39%,#21142f 54%,var(--gem) 68%,#fff7 79%,#180d27 100%);
+ clip-path:polygon(50% 0,82% 9%,100% 43%,88% 79%,58% 100%,22% 91%,0 54%,15% 17%);
+ box-shadow:inset 0 0 13px #fff9}
+.gem:after{inset:10px 12px 12px;background:
+ linear-gradient(65deg,#ffffff99 0 12%,transparent 13% 45%,#0007 46% 53%,transparent 54%),
+ linear-gradient(155deg,#fff8 0 16%,transparent 17% 63%,#ffffff66 64% 69%,transparent 70%);
+ clip-path:polygon(50% 0,100% 38%,77% 100%,22% 91%,0 42%)}
+.gem:hover{filter:drop-shadow(0 0 22px var(--gem)) drop-shadow(0 10px 16px #000b)}
+.letter{--letter-accent:#a878ff;display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:0;width:min(920px,100%);min-height:min(490px,82vh);max-height:90vh;padding:0;overflow:hidden;text-align:left;border:1px solid color-mix(in srgb,var(--letter-accent),transparent 30%);border-radius:20px;background:linear-gradient(125deg,color-mix(in srgb,var(--letter-accent),#10091d 78%),#10091d 70%);box-shadow:0 0 70px color-mix(in srgb,var(--letter-accent),transparent 68%)}
+.letter.theme-purple{--letter-accent:#a878ff}.letter.theme-yellow{--letter-accent:#ffca4b}.letter.theme-blue{--letter-accent:#5db9ff}.letter.theme-green{--letter-accent:#45dc91}.letter.theme-red{--letter-accent:#ff526b}.letter.theme-orange{--letter-accent:#ff9147}.letter.theme-final{--letter-accent:#d9a6ff}
+.letter-image-panel{min-height:390px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--letter-accent),#101020 72%),#10091d 78%);display:flex;align-items:center;justify-content:center;padding:22px;border-right:1px solid color-mix(in srgb,var(--letter-accent),transparent 75%)}
+.letter-photo{width:100%;height:100%;min-height:350px;max-height:520px;object-fit:cover;border-radius:9px;margin:0;box-shadow:0 8px 30px #0008;background:linear-gradient(135deg,color-mix(in srgb,var(--letter-accent),#1b1028 35%),#1b1028)}
+.letter-copy-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:52px 42px 38px;overflow:auto}
+.letter-message{white-space:pre-wrap;line-height:1.9;color:#eee5f5;font-size:15px;max-width:100%;margin:0}
+.close{z-index:3;right:14px;top:10px;width:38px;height:38px;border-radius:50%;background:#09061188;border:1px solid #ffffff30}
+@media(max-width:650px){
+ .letter{grid-template-columns:1fr;grid-template-rows:minmax(190px,38vh) auto;max-height:92vh;overflow:auto}
+ .letter-image-panel{min-height:190px;padding:14px;border-right:0;border-bottom:1px solid color-mix(in srgb,var(--letter-accent),transparent 75%)}
+ .letter-photo{min-height:170px;max-height:38vh}
+ .letter-copy-panel{padding:28px 23px 30px}
+ .letter-message{font-size:14px}
+}
+
+
+/* Actualización visual: gemas minerales estáticas y portal blanco de 1,2 s */
+#portalFx{
+  z-index:20; opacity:0; visibility:hidden; overflow:hidden;
+  background:radial-gradient(ellipse at center,#ffffff 0%,#d9e9ff 2%,#52658c 7%,#11152b 24%,#050711 70%);
+  transition:opacity .12s ease,visibility .12s ease;
+}
+#portalFx.go{opacity:1;visibility:visible;animation:portalFlash 1.2s ease-in-out both}
+#portalFx:before{
+  content:"";position:absolute;inset:-45%;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg 2.1deg, #ffffffaa 2.18deg 2.28deg,
+      transparent 2.36deg 5.8deg);
+  mask-image:radial-gradient(ellipse at center,transparent 0 5%,#000 12% 58%,transparent 75%);
+  animation:starTunnel 1.2s cubic-bezier(.2,.7,.2,1) both;
+}
+#portalFx:after{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse at center,transparent 0 7%,#fff9 7.2% 7.5%,transparent 8% 100%),
+    repeating-linear-gradient(96deg,transparent 0 7%,#ffffff88 7.08% 7.16%,transparent 7.25% 15%),
+    repeating-linear-gradient(84deg,transparent 0 11%,#dceaff99 11.08% 11.16%,transparent 11.25% 21%);
+  filter:blur(1px);
+  animation:streaks 1.2s ease-in both;
+}
+@keyframes portalFlash{
+  0%{opacity:0} 12%{opacity:1} 78%{opacity:1} 100%{opacity:0}
+}
+@keyframes starTunnel{
+  0%{transform:scale(.12) rotate(0deg);opacity:.15}
+  25%{opacity:1}
+  100%{transform:scale(2.4) rotate(7deg);opacity:0}
+}
+@keyframes streaks{
+  0%{transform:scale(.15);opacity:0}
+  18%{opacity:.95}
+  100%{transform:scale(2.7);opacity:0}
+}
+#welcome.leaving .welcome-content{animation:welcomeAway 1.2s ease-in both}
+@keyframes welcomeAway{
+  0%{transform:scale(1);opacity:1;filter:blur(0)}
+  100%{transform:scale(.72);opacity:0;filter:blur(8px)}
+}
+.gem-stage{
+  width:min(540px,92vw);height:min(540px,92vw);max-height:540px;
+  display:block;position:relative;margin:0 auto;
+}
+.gem-stage:before{
+  content:"";position:absolute;inset:8%;border:1px solid #d8c6f02b;border-radius:50%;
+  box-shadow:0 0 55px #9d55ff12,inset 0 0 55px #9d55ff12;
+}
+.gem{
+  --gem:#fff;position:absolute;z-index:2;width:clamp(86px,17vw,132px);
+  height:clamp(86px,17vw,132px);padding:0;border:0;background:transparent;
+  cursor:pointer;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--gem),transparent 48%));
+  animation:none!important;transform:translate(-50%,-50%)!important;transition:filter .2s ease;
+}
+.gem img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;mix-blend-mode:screen}
+.gem:hover{filter:drop-shadow(0 0 20px var(--gem))}
+.gem:before,.gem:after,.gem small{display:none!important;content:none!important}
+.gem.purple{--gem:#a878ff;left:50%;top:9%}
+.gem.yellow{--gem:#ffca4b;left:85%;top:29%}
+.gem.blue{--gem:#5db9ff;left:85%;top:71%}
+.gem.green{--gem:#45dc91;left:50%;top:91%}
+.gem.red{--gem:#ff526b;left:15%;top:71%}
+.gem.orange{--gem:#ff9147;left:15%;top:29%}
+.gem.collected{filter:drop-shadow(0 0 18px var(--gem)) brightness(.82)}
+.final-orb{left:50%;top:50%;width:112px;height:112px}
+@media(max-width:650px){
+ .gem-stage{width:min(440px,94vw);height:min(440px,94vw)}
+ .gem{width:clamp(72px,19vw,104px);height:clamp(72px,19vw,104px)}
+ .final-orb{width:94px;height:94px;font-size:8px}
+}
+
+</style></head>
+<body>
+<div id="stars"></div><div id="portalFx" aria-hidden="true"></div>
+<section id="welcome" class="screen active">
+ <div class="welcome-orbit" aria-hidden="true">
+   <i class="orbit-light power"></i><i class="orbit-light mind"></i>
+   <i class="orbit-light space"></i><i class="orbit-light time"></i>
+   <i class="orbit-light reality"></i><i class="orbit-light soul"></i>
+  </div><div class="welcome-content">
+  <div class="kicker" id="welcomeKicker">UNA HISTORIA EN SEIS GEMAS</div>
+  <h1 id="welcomeTitle">For u, sweetheart</h1><p class="subtitle" id="welcomeSubtitle">A little bday gift from Lavie.</p>
+  <button type="button" class="hero-btn" id="enterBtn">¿Listo para ser un héroe?</button>
+ </div>
+</section>
+<section id="universe" class="screen">
+ <div class="universe-head"><div class="kicker" id="universeKicker">EL UNIVERSO ES TUYO</div><h2 id="universeTitle">Elige una gema</h2></div>
+ <div class="gem-stage" id="gemStage">
+  <button class="gem purple" data-gem="0" aria-label="Gema morada"><img src="gem_assets/purple.webp" alt=""></button>
+  <button class="gem yellow" data-gem="1" aria-label="Gema amarilla"><img src="gem_assets/yellow.webp" alt=""></button>
+  <button class="gem blue" data-gem="2" aria-label="Gema azul"><img src="gem_assets/blue.webp" alt=""></button>
+  <button class="gem green" data-gem="3" aria-label="Gema verde"><img src="gem_assets/green.webp" alt=""></button>
+  <button class="gem red" data-gem="4" aria-label="Gema roja"><img src="gem_assets/red.webp" alt=""></button>
+  <button class="gem orange" data-gem="5" aria-label="Gema naranja"><img src="gem_assets/orange.webp" alt=""></button>
+  <button id="finalOrb" class="final-orb">Ahora eres<br>inevitable</button>
+ </div>
+ <div class="progress" id="progress">0 / 6 GEMAS REUNIDAS</div><footer>UNA HISTORIA HECHA DE RECUERDOS ♡</footer>
+</section>
+<div class="modal" id="modal">
+ <div class="letter theme-purple" id="letterCard">
+  <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+  <div class="letter-image-panel"><img id="letterPhoto" class="letter-photo" alt="Fotografía especial" src=""></div>
+  <div class="letter-copy-panel">
+   <p id="letterMessage" class="letter-message"></p>
+  </div>
+ </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+/* CONFIGURA ESTOS DOS DATOS EN config.js PARA ACTIVAR EDICIÓN EN LA NUBE */
+const DEFAULT_CONTENT = {
+ welcomeTitle:"For u, sweetheart", welcomeSubtitle:"A little bday gift from Lavie.",
+ welcomeKicker:"UNA HISTORIA EN SEIS GEMAS", universeKicker:"EL UNIVERSO ES TUYO", universeTitle:"Elige una gema",
+ gems:[
+  {title:"Gema del Poder",message:"Aquí va tu primera carta. Cambia este texto desde el panel de edición.",photo:"",label:"Poder"},
+  {title:"Gema de la Mente",message:"Aquí va tu segunda carta. Un recuerdo, una razón para sonreír y todo lo que quieras decirle.",photo:"",label:"Mente"},
+  {title:"Gema del Espacio",message:"Aquí va tu tercera carta. Escribe aquí tu mensaje especial.",photo:"",label:"Espacio"},
+  {title:"Gema del Tiempo",message:"Aquí va tu cuarta carta. Guarda aquí otro recuerdo de ustedes.",photo:"",label:"Tiempo"},
+  {title:"Gema de la Realidad",message:"Aquí va tu quinta carta. Cuéntale lo importante que es para ti.",photo:"",label:"Realidad"},
+  {title:"Gema del Alma",message:"Aquí va tu sexta carta. Deja aquí tus palabras más bonitas.",photo:"",label:"Alma"}
+ ],
+ final:{title:"Ahora eres inevitable",message:"Reuniste las seis gemas. Pero todavía queda un último recuerdo…",photo:""}
+};
+let content=JSON.parse(JSON.stringify(DEFAULT_CONTENT)),collected=new Set();
+const cfg=window.INFINITY_CONFIG||{};
+let sb=null;
+if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase) sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+const $=id=>document.getElementById(id);
+function stars(){for(let i=0;i<125;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*2+1)+'px';s.style.animationDelay=Math.random()*4+'s';$('stars').appendChild(s)}}
+function apply(){ $('welcomeTitle').textContent=content.welcomeTitle;$('welcomeSubtitle').textContent=content.welcomeSubtitle;$('welcomeKicker').textContent=content.welcomeKicker;$('universeKicker').textContent=content.universeKicker;$('universeTitle').textContent=content.universeTitle;}
+async function load(){
+ if(sb){
+  try{
+   let {data,error}=await sb.from('gift_content').select('content').eq('id',1).maybeSingle();
+   if(data?.content)content=data.content;
+  }catch(err){console.warn('No se pudo cargar el contenido guardado; se mostrará el contenido inicial.',err)}
+ }
+ if(content.welcomeTitle==='For u, my love ♡'||content.welcomeTitle==='For u, my love')content.welcomeTitle='For u, sweetheart';
+ apply();
+}
+function openLetter(item,theme='purple'){
+ $('letterMessage').textContent=item?.message||'';
+ $('letterPhoto').src=item?.photo||'';
+ $('letterPhoto').style.display=item?.photo?'block':'none';
+ const card=$('letterCard');
+ card.className='letter theme-'+theme;
+ $('modal').classList.add('open');
+}
+const enterButton=$('enterBtn');
+let enteringUniverse=false;
+function enterUniverse(){
+ if(enteringUniverse)return;
+ enteringUniverse=true;
+ enterButton.disabled=true;
+ $('portalFx').classList.add('go');
+ $('welcome').classList.add('leaving');
+ window.setTimeout(()=>{
+  $('welcome').classList.remove('active','leaving');
+  $('universe').classList.add('active');
+  $('portalFx').classList.remove('go');
+  enteringUniverse=false;
+  enterButton.disabled=false;
+ },1200);
+}
+enterButton.addEventListener('click',enterUniverse);
+const gemThemes=['purple','yellow','blue','green','red','orange'];
+document.querySelectorAll('.gem').forEach(b=>b.addEventListener('click',()=>{
+ let i=Number(b.dataset.gem);
+ if(!Number.isInteger(i)||!content.gems?.[i])return;
+ collected.add(i);b.classList.add('collected');
+ $('progress').textContent=collected.size+' / 6 GEMAS REUNIDAS';
+ if(collected.size===6)$('finalOrb').classList.add('show');
+ openLetter(content.gems[i],gemThemes[i]);
+}));
+$('finalOrb').addEventListener('click',()=>openLetter(content.final,'final'));
+$('closeModal').addEventListener('click',()=>$('modal').classList.remove('open'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});
+stars();load();
+</script>
+</body></html>
